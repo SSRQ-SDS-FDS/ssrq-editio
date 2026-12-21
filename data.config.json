@@ -15,8 +15,8 @@
     "kanton": "FR",
     "name": "I/2/9",
     "prefix": "SSRQ",
-    "pdf": null,
-    "literature": null,
+    "pdf": "TeX/fr_i_2_9.pdf",
+    "literature": "https://www.zotero.org/groups/5048222/ssrq/collections/KSY4G4MK",
     "project_page": "projects/volumes/FR_I_2_9/"
   },
   {
@@ -25,7 +25,7 @@
     "kanton": "GE",
     "name": "5",
     "prefix": "SDS",
-    "pdf": null,
+    "pdf": "TeX/ge_5.pdf",
     "literature": null,
     "project_page": "projects/volumes/GE_5/"
   },
@@ -75,8 +75,8 @@
     "kanton": "SH",
     "name": "I/3",
     "prefix": "SSRQ",
-    "pdf": null,
-    "literature": null,
+    "pdf": "TeX/sh_i_3.pdf",
+    "literature": "https://www.zotero.org/groups/5048222/ssrq/collections/WSMUDFY5",
     "project_page": "projects/volumes/SH_I_3/"
   },
   {
@@ -85,8 +85,8 @@
     "kanton": "SH",
     "name": "II/1",
     "prefix": "SSRQ",
-    "pdf": null,
-    "literature": null,
+    "pdf": "TeX/sh_ii_1.pdf",
+    "literature": "https://www.zotero.org/groups/5048222/ssrq/collections/HXZL9QRE",
     "project_page": "projects/volumes/SH_II_1/"
   },
   {
@@ -186,7 +186,7 @@
     "kanton": "VD",
     "name": "D 1",
     "prefix": "SDS",
-    "pdf": null,
+    "pdf": "TeX/vd-d-1.pdf",
     "translated_pdf": "TeX/SDS-VD-D_1-translated.pdf",
     "literature": "https://www.zotero.org/groups/5048222/ssrq/collections/JKFJK5W5",
     "project_page": "blog/2025/10/27/sds-vd-d-1-et-2--répression-de-la-sorcellerie-en-pays-de-vaud-1438-1536/"
@@ -197,7 +197,7 @@
     "kanton": "VD",
     "name": "D 2",
     "prefix": "SDS",
-    "pdf": null,
+    "pdf": "../VD_D_1/TeX/vd-d-1.pdf",
     "translated_pdf": "TeX/SDS-VD-D_2-translated.pdf",
     "literature": "https://www.zotero.org/groups/5048222/ssrq/collections/JKFJK5W5",
     "project_page": "blog/2025/10/27/sds-vd-d-1-et-2--répression-de-la-sorcellerie-en-pays-de-vaud-1438-1536/"
