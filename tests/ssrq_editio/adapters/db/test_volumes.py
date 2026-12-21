@@ -13,6 +13,7 @@ from ssrq_editio.adapters.db.volumes import (
 )
 from ssrq_editio.models.documents import Document, DocumentType
 from ssrq_editio.models.volumes import Volume, VolumeMeta, VolumeType
+from ssrq_editio.services.volumes import fill_volume_info_from_xml
 
 
 @pytest.fixture
@@ -187,11 +188,12 @@ async def test_retrieve_volume_meta_uses_start_year_when_end_year_is_none(db_kan
 
 @pytest.mark.anyio
 async def test_list_volumes_with_editors_order(db_kanton_data):
-    """Test if the order of editors is preserved."""
-    expected_editors = [
+    """Sort by surname, then by forename, using Unicode collation."""
+    editors = [
         "Zoe Editor",
         "Anna Editor",
         "Max Editor",
+        "Zoe Äberli",
     ]
 
     volume = Volume(
@@ -203,7 +205,7 @@ async def test_list_volumes_with_editors_order(db_kanton_data):
         pdf=None,
         literature=None,
         project_page=None,
-        editors=expected_editors,
+        editors=editors,
         prefix="SSRQ",
     )
 
@@ -213,14 +215,20 @@ async def test_list_volumes_with_editors_order(db_kanton_data):
 
     assert volumes is not None
     assert len(volumes) == 1
-    assert volumes[0].editors == expected_editors
+    assert volumes[0].editors == ["Zoe Äberli", "Anna Editor", "Max Editor", "Zoe Editor"]
 
 
 @pytest.mark.anyio
 async def test_collaborateurs_roundtrip_and_volume_assignment(db_kanton_data):
-    volume = TEST_VOLUME.model_copy(
-        update={
-            "collaborateurs": ["Zoe Mitarbeit", "Anna, Mitarbeit", "Zoe Mitarbeit", "bob Mitarbeit"]
+    volume = Volume.model_validate(
+        {
+            **TEST_VOLUME.model_dump(),
+            "collaborateurs": [
+                "Zoe Mitarbeit",
+                "Anna, Mitarbeit",
+                "Zoe Mitarbeit",
+                "bob Mitarbeit",
+            ],
         }
     )
     other = TEST_VOLUME.model_copy(update={"key": "other", "sort_key": 2})
@@ -233,3 +241,35 @@ async def test_collaborateurs_roundtrip_and_volume_assignment(db_kanton_data):
     assert volumes[0].collaborateurs == ["Anna, Mitarbeit", "bob Mitarbeit", "Zoe Mitarbeit"]
     assert volumes[0].editors == TEST_VOLUME.editors
     assert volumes[1].collaborateurs == []
+
+
+@pytest.mark.anyio
+async def test_structured_names_from_tei_to_volume(db_kanton_data, tmp_path):
+    source = tmp_path / "names.xml"
+    source.write_text("""<TEI xmlns="http://www.tei-c.org/ns/1.0"><teiHeader><fileDesc>
+        <titleStmt><title>Bandtitel</title>
+        <editor><persName><forename>Maurice</forename><nameLink>de</nameLink><surname>Tribolet</surname></persName></editor>
+        <respStmt><persName><forename>Maurice</forename><nameLink>de</nameLink>
+            <surname>Tribolet</surname></persName><resp>Transcription</resp></respStmt>
+        <respStmt><persName>Maurice de Tribolet</persName><resp>Transcription</resp></respStmt>
+        <respStmt><persName><forename> Anne  Marie </forename><surname>Du Pont</surname></persName>
+            <resp>Transcription</resp></respStmt>
+        <respStmt><persName><forename>Eva</forename><nameLink>von</nameLink><surname>Bern</surname></persName>
+            <resp>Transcription</resp></respStmt>
+        </titleStmt></fileDesc></teiHeader></TEI>""")
+    volume = await fill_volume_info_from_xml(source, TEST_VOLUME)
+    await initialize_volume_with_editors(db_kanton_data, volume)
+    rows = await db_kanton_data.execute_fetchall(
+        "SELECT forename, namelink, surname FROM editors UNION ALL "
+        "SELECT forename, namelink, surname FROM collaborateurs ORDER BY forename"
+    )
+    assert [tuple(row) for row in rows] == [
+        ("Anne Marie", None, "Du Pont"),
+        ("Eva", "von", "Bern"),
+        ("Maurice", "de", "Tribolet"),
+    ]
+    volumes = await list_volumes_with_editors(db_kanton_data, "ZH")
+    assert volumes
+    output = volumes[0].model_dump()
+    assert output["editors"] == ["Maurice de Tribolet"]
+    assert output["collaborateurs"] == ["Eva von Bern", "Anne Marie Du Pont"]

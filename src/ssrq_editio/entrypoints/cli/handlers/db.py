@@ -128,7 +128,9 @@ async def setup_register_volume(
     if volume.pdf is None or not (data_src / volume.key / volume.pdf).is_file():
         raise FileNotFoundError(f"Configured PDF for register volume {volume.key} was not found")
 
-    volume = volume.model_copy(update={"title": metadata.title, "editors": metadata.editors})
+    volume = Volume.model_validate(
+        {**volume.model_dump(), "title": metadata.title, "editors": metadata.editors}
+    )
     await initialize_volume_with_editors(connection, volume)
     SSRQ_LOGGER.success(f"Inserted register volume data for {volume.key} into the database.")
 

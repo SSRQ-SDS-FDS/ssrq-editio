@@ -1,1 +1,3 @@
-INSERT INTO collaborateurs (name, volume_id) VALUES (?, ?);
+INSERT INTO collaborateurs (forename, namelink, surname, volume_id) VALUES (
+    ?, ?, ?, ?
+);

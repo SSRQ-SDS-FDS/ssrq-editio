@@ -3,6 +3,7 @@ from typing import Annotated
 
 from pydantic import BaseModel, BeforeValidator, Field, computed_field, model_validator
 from ssrq_utils.lang.display import Lang
+from ssrq_utils.uca import uca_complex_sort
 
 from ssrq_editio.models.documents import DocumentType
 from ssrq_editio.services.utils import build_project_url, parse_as_list_or_return
@@ -11,6 +12,31 @@ from ssrq_editio.services.utils import build_project_url, parse_as_list_or_retur
 class VolumeType(str, Enum):
     TEI = "tei"
     REGISTER = "register"
+
+
+class PersonName(BaseModel, frozen=True):
+    forename: str
+    namelink: str | None = None
+    surname: str
+
+    @model_validator(mode="before")
+    @classmethod
+    def from_legacy_name(cls, value: object) -> object:
+        # Register metadata and older TEI files only provide a display name.
+        if isinstance(value, str):
+            forename, _, surname = " ".join(value.split()).rpartition(" ")
+            return {"forename": forename, "surname": surname}
+        return value
+
+    def __str__(self) -> str:
+        return " ".join(part for part in (self.forename, self.namelink, self.surname) if part)
+
+    def sort_key(self) -> str:
+        return f"{self.surname}, {self.forename}, {self.namelink or ''}".casefold()
+
+
+def sorted_names(names: list[PersonName]) -> list[str]:
+    return [str(name) for name in uca_complex_sort(names, "sort_key", None)]
 
 
 class Volume(BaseModel):
@@ -25,14 +51,21 @@ class Volume(BaseModel):
     project_page: str | None
     volume_type: VolumeType = VolumeType.TEI
     title: str = ""
-    editors: Annotated[
-        list[str], BeforeValidator(lambda x: x.split(",") if isinstance(x, str) else x)
-    ] = []
-    collaborateurs: Annotated[
-        list[str],
-        BeforeValidator(lambda x: sorted(parse_as_list_or_return(x) or [], key=str.casefold)),
-    ] = []
+    editor_names: list[PersonName] = Field(
+        default_factory=list, validation_alias="editors", exclude=True
+    )
+    collaborator_names: list[PersonName] = Field(
+        default_factory=list, validation_alias="collaborateurs", exclude=True
+    )
     docs: int = 0
+
+    @computed_field
+    def editors(self) -> list[str]:
+        return sorted_names(self.editor_names)
+
+    @computed_field
+    def collaborateurs(self) -> list[str]:
+        return sorted_names(self.collaborator_names)
 
     @computed_field
     def machine_name(self) -> str:
