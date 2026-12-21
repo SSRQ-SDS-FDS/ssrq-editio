@@ -15,7 +15,7 @@ dependencies = [
     "parsel>=1.9.1",
     "pydantic-settings>=2.14.2",
     "python-dotenv>=1.2.2",
-    "saxonche==13.0.0",
+    "saxonche==13.1.1",
     "packaging>=25.0",
     "sentry-sdk>=2.56.0",
     "ssrq-utils",
