@@ -80,3 +80,7 @@
 	path = src/ssrq_editio/data/ZG_1_2
 	url = https://github.com/SSRQ-SDS-FDS/ZG_1_2.git
 	branch = main
+[submodule "src/ssrq_editio/data/GR_C_1"]
+	path = src/ssrq_editio/data/GR_C_1
+	url = https://github.com/SSRQ-SDS-FDS/GR_C_1.git
+	branch = master
