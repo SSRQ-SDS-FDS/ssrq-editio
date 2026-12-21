@@ -30,6 +30,16 @@
     "project_page": "projects/volumes/GE_5/"
   },
   {
+    "key": "GR_C_1",
+    "sort_key": 1,
+    "kanton": "GR",
+    "name": "C 1",
+    "prefix": "SSRQ",
+    "pdf": null,
+    "literature": null,
+    "project_page": "projects/volumes/GR_C_1/"
+  },
+  {
     "key": "NE_1",
     "sort_key": 1,
     "kanton": "NE",
