@@ -1,9 +1,11 @@
 [submodule "src/ssrq_editio/data/SG_III_4"]
 	path = src/ssrq_editio/data/SG_III_4
 	url = https://github.com/SSRQ-SDS-FDS/SG_III_4.git
+	branch = main
 [submodule "src/ssrq_editio/data/VD_D_2"]
 	path = src/ssrq_editio/data/VD_D_2
 	url = https://github.com/SSRQ-SDS-FDS/VD_D_2.git
+	branch = main
 [submodule "src/ssrq_editio/services/xslt/scripts/convert"]
 	path = src/ssrq_editio/services/xslt/scripts/convert
 	url = https://github.com/SSRQ-SDS-FDS/ssrq-convert.git
@@ -13,51 +15,68 @@
 [submodule "src/ssrq_editio/data/FR_I_2_8"]
 	path = src/ssrq_editio/data/FR_I_2_8
 	url = https://github.com/SSRQ-SDS-FDS/FR_I_2_8.git
+	branch = main
 [submodule "src/ssrq_editio/data/NE_4"]
 	path = src/ssrq_editio/data/NE_4
 	url = https://github.com/SSRQ-SDS-FDS/NE_4.git
+	branch = main
 [submodule "src/ssrq_editio/data/NE_3"]
 	path = src/ssrq_editio/data/NE_3
 	url = https://github.com/SSRQ-SDS-FDS/NE_3.git
+	branch = main
 [submodule "src/ssrq_editio/data/VD_D_1"]
 	path = src/ssrq_editio/data/VD_D_1
 	url = https://github.com/SSRQ-SDS-FDS/VD_D_1.git
+	branch = main
 [submodule "src/ssrq_editio/data/ZH_NF_I_1_3"]
 	path = src/ssrq_editio/data/ZH_NF_I_1_3
 	url = https://github.com/SSRQ-SDS-FDS/ZH_NF_I_1_3.git
+	branch = main
 [submodule "src/ssrq_editio/data/ZH_NF_I_1_11"]
 	path = src/ssrq_editio/data/ZH_NF_I_1_11
 	url = https://github.com/SSRQ-SDS-FDS/ZH_NF_I_1_11.git
+	branch = main
 [submodule "src/ssrq_editio/data/ZH_NF_I_2_1"]
 	path = src/ssrq_editio/data/ZH_NF_I_2_1
 	url = https://github.com/SSRQ-SDS-FDS/ZH_NF_I_2_1.git
+	branch = main
 [submodule "src/ssrq_editio/data/ZH_NF_II_3"]
 	path = src/ssrq_editio/data/ZH_NF_II_3
 	url = https://github.com/SSRQ-SDS-FDS/ZH_NF_II_3.git
+	branch = main
 [submodule "src/ssrq_editio/data/ZH_NF_II_11"]
 	path = src/ssrq_editio/data/ZH_NF_II_11
 	url = https://github.com/SSRQ-SDS-FDS/ZH_NF_II_11.git
+	branch = main
 [submodule "src/ssrq_editio/data/NE_1"]
 	path = src/ssrq_editio/data/NE_1
 	url = https://github.com/SSRQ-SDS-FDS/NE_1.git
+	branch = main
 [submodule "src/ssrq_editio/data/GE_5"]
 	path = src/ssrq_editio/data/GE_5
 	url = https://github.com/SSRQ-SDS-FDS/GE_5.git
+	branch = main
 [submodule "src/ssrq_editio/data/SH_II_1"]
 	path = src/ssrq_editio/data/SH_II_1
 	url = https://github.com/SSRQ-SDS-FDS/SH_II_1.git
+	branch = main
 [submodule "src/ssrq_editio/data/FR_I_2_9"]
 	path = src/ssrq_editio/data/FR_I_2_9
 	url = https://github.com/SSRQ-SDS-FDS/FR_I_2_9.git
+	branch = main
 [submodule "src/ssrq_editio/data/SH_I_3"]
 	path = src/ssrq_editio/data/SH_I_3
 	url = https://github.com/SSRQ-SDS-FDS/SH_I_3.git
+	branch = main
 [submodule "src/ssrq_editio/data/ZG_1_1"]
 	path = src/ssrq_editio/data/ZG_1_1
 	url = https://github.com/SSRQ-SDS-FDS/ZG_1_1.git
+	branch = main
 [submodule "src/ssrq_editio/data/ZG_1_3"]
 	path = src/ssrq_editio/data/ZG_1_3
 	url = https://github.com/SSRQ-SDS-FDS/ZG_1_3.git
+	branch = main
 [submodule "src/ssrq_editio/data/ZG_1_2"]
 	path = src/ssrq_editio/data/ZG_1_2
 	url = https://github.com/SSRQ-SDS-FDS/ZG_1_2.git
+	branch = main
