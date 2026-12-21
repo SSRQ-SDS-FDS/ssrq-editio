@@ -11,13 +11,27 @@ SELECT
     v.literature,
     v.project_page,
     (
-        SELECT GROUP_CONCAT(e.name, ',')
+        SELECT
+            JSON_GROUP_ARRAY(
+                JSON_OBJECT(
+                    'forename', e.forename,
+                    'namelink', e.namelink,
+                    'surname', e.surname
+                )
+            )
         FROM
             editors AS e
         WHERE e.volume_id = v.id
     ) AS editors,
     (
-        SELECT JSON_GROUP_ARRAY(co.name)
+        SELECT
+            JSON_GROUP_ARRAY(
+                JSON_OBJECT(
+                    'forename', co.forename,
+                    'namelink', co.namelink,
+                    'surname', co.surname
+                )
+            )
         FROM
             collaborateurs AS co
         WHERE co.volume_id = v.id

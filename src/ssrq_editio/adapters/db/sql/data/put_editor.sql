@@ -1,1 +1,3 @@
-INSERT INTO editors (name, volume_id) VALUES (?, ?);
+INSERT INTO editors (forename, namelink, surname, volume_id) VALUES (
+    ?, ?, ?, ?
+);

@@ -1,3 +1,4 @@
+from json import loads
 from pathlib import Path
 
 import aiosqlite
@@ -50,12 +51,14 @@ async def initialize_editors(
 ):
     async with connection.cursor() as cursor:
         query = await load(SQL_DATA_DIR, editor_query)
-        for editor in volume.editors:
-            await cursor.execute(
-                query,
-                parameters=(editor, volume.key),
-            )
-            await connection.commit()
+        await cursor.executemany(
+            query,
+            [
+                (name.forename, name.namelink, name.surname, volume.key)
+                for name in volume.editor_names
+            ],
+        )
+    await connection.commit()
 
 
 async def initialize_collaborateurs(
@@ -67,7 +70,10 @@ async def initialize_collaborateurs(
         query = await load(SQL_DATA_DIR, collaborateur_query)
         await cursor.executemany(
             query,
-            [(name, volume.key) for name in dict.fromkeys(volume.collaborateurs)],
+            [
+                (name.forename, name.namelink, name.surname, volume.key)
+                for name in dict.fromkeys(volume.collaborator_names)
+            ],
         )
     await connection.commit()
 
@@ -86,7 +92,16 @@ async def list_volumes_with_editors(
             # Check if the data is empty or if all values are None
             return None
 
-        return [Volume(**volume) for volume in data]
+        return [
+            Volume.model_validate(
+                {
+                    **volume,
+                    "editors": loads(volume["editors"]),
+                    "collaborateurs": loads(volume["collaborateurs"]),
+                }
+            )
+            for volume in data
+        ]
 
 
 async def retrieve_volume_metadata(

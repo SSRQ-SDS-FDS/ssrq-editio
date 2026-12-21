@@ -9,7 +9,7 @@ from ssrq_editio.adapters.db.kantons import list_kantons
 from ssrq_editio.adapters.db.volumes import list_volumes_with_editors
 from ssrq_editio.adapters.file import stream
 from ssrq_editio.models.kantons import KantonName
-from ssrq_editio.models.volumes import Volume
+from ssrq_editio.models.volumes import PersonName, Volume
 from ssrq_editio.services.xslt.transformer import apply_xslt
 
 
@@ -50,10 +50,23 @@ async def fill_volume_info_from_xml(
         raise ValueError(f"Could not update volume info for {volume.key}, XSLT failed.")
 
     metadata = [from_json(result.value) for result in results if result.value is not None]
-    editors = {name for item in metadata for name in item["editors"]}
-    collaborateurs = {name for item in metadata for name in item["collaborateurs"]} - editors
-    return Volume.model_validate(
-        {**volume.model_dump(), **metadata[0], "collaborateurs": list(collaborateurs)}
+    # Match legacy text and structured names across documents by their display form.
+    editors = {
+        str(PersonName.model_validate(name)) for item in metadata for name in item["editors"]
+    }
+    collaborateurs: dict[str, PersonName] = {}
+    for item in metadata:
+        for raw in item["collaborateurs"]:
+            person = PersonName.model_validate(raw)
+            name = str(person)
+            if name not in editors and (name not in collaborateurs or isinstance(raw, dict)):
+                collaborateurs[name] = person
+    return volume.model_copy(
+        update={
+            "title": metadata[0]["title"],
+            "editor_names": [PersonName.model_validate(name) for name in metadata[0]["editors"]],
+            "collaborator_names": list(collaborateurs.values()),
+        }
     )
 
 

@@ -134,7 +134,10 @@ async def test_fill_volume_info_collects_collaborateurs_across_documents(tmp_pat
     first.write_text("""<TEI xmlns="http://www.tei-c.org/ns/1.0"><teiHeader><fileDesc>
         <titleStmt><title>Bandtitel</title><editor><persName>Eva Editor</persName></editor>
         <respStmt><persName>Eva Editor</persName><resp>Transkription</resp></respStmt>
+        <respStmt><persName>Nur Retro</persName><resp>Retrodigitalisierung</resp></respStmt>
+        <respStmt><persName>Seulement Retro</persName><resp>Rétronumérisation</resp></respStmt>
         <respStmt><persName>Zoe Mitarbeit</persName><resp>Qualitätskontrolle</resp>
+            <resp>Retrodigitalisierung</resp>
             <resp>Transkription</resp></respStmt>
         <respStmt><persName>Nur Kontrolle</persName><resp>Qualitätskontrolle</resp>
             <resp>Erstellung Faksimile</resp></respStmt>
